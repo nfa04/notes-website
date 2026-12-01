@@ -2,410 +2,191 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>
+  // Someone who is signed in to the web app in this browser goes straight to it (the app sets this flag in localStorage; "?stay" skips it).
+  try { if (localStorage.getItem('notation_signed_in') === '1' && !/[?&]stay\b/.test(location.search)) location.replace('live/'); } catch (e) {}
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>UniNotes – handwriting, PDFs and private AI in one notebook</title>
-<meta name="description" content="UniNotes is an open-source note-taking and PDF-annotation app for Linux, Windows, macOS, Android and iOS. Pen and shapes, formulas, live collaboration, AI that runs on your device, and peer-to-peer sync between your devices with no account.">
-<meta name="theme-color" content="#4285f4">
+<title>Notation: write by hand, find it, check it, keep it</title>
+<meta name="description" content="Notation is an open-source note-taking and PDF app for the pen and the keyboard. It reads your handwriting, runs its AI on your own device, and syncs your devices with each other without an account.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0d0d" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/Inter-Light.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="skip" href="#features">Skip to content</a>
-
-<header class="nav" id="nav">
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="UniNotes home">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#4285f4"/><path d="M19 12h20l8 8v30a3 3 0 0 1-3 3H19a3 3 0 0 1-3-3V15a3 3 0 0 1 3-3z" fill="#fff"/><path d="M39 12v8h8z" fill="#bcd3fb"/><path d="M23 30c4-5 7 5 11 0s5 2 8-1M23 38c4-5 7 5 11 0M23 46h10" fill="none" stroke="#4285f4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      UniNotes
-    </a>
-    <nav aria-label="Main">
-      <ul>
-        <li><a href="#features">Features</a></li>
-        <li><a href="#write">Write</a></li>
-        <li><a href="#sync">Sync</a></li>
-        <li><a href="#private">Privacy</a></li>
-        <li><a href="#study">Study</a></li>
-        <li><a href="#open">Open source</a></li>
-      </ul>
-    </nav>
-    <a class="btn primary small" href="#download">Get the app</a>
-  </div>
-</header>
-
-<main id="top">
-<!-- hero -->
-<div class="hero">
-  <div class="wrap">
-    <div>
-      <span class="eyebrow">One notebook, every device</span>
-      <h1>Write by hand. Think with <span class="hl">your own notes.</span></h1>
-      <p class="lede">UniNotes is a note-taking and PDF-annotation app for pen and keyboard. Sketch, annotate lectures, check your maths, and ask questions of everything you have written, with AI that runs on your device. Your devices sync directly with each other, with no account and no cloud in the middle.</p>
-      <div class="cta">
-        <a class="btn primary" href="#download">Download UniNotes</a>
-        <a class="btn" href="#features">See what it does</a>
-      </div>
-      <div class="meta">
-        <span>Direct device-to-device sync</span>
-        <span>On-device AI by default</span>
-        <span>End-to-end encrypted sharing</span>
-        <span>Open source</span>
-      </div>
-    </div>
-
-    <div class="mock" role="img" aria-label="Illustration of a UniNotes page with handwriting, a checked formula, a text box and a collaborator's cursor, synced live between two devices">
-      <div class="mock-bar">
-        <i></i><i></i><i></i><b>Lecture 4 · Derivatives</b>
-        <div class="tools"><em class="on"></em><em></em><em></em><em></em></div>
-      </div>
-      <svg viewBox="0 0 520 420" aria-hidden="true">
-        <g class="paper-line">
-          <line x1="0" y1="60" x2="520" y2="60"/><line x1="0" y1="100" x2="520" y2="100"/><line x1="0" y1="140" x2="520" y2="140"/>
-          <line x1="0" y1="180" x2="520" y2="180"/><line x1="0" y1="220" x2="520" y2="220"/><line x1="0" y1="260" x2="520" y2="260"/>
-          <line x1="0" y1="300" x2="520" y2="300"/><line x1="0" y1="340" x2="520" y2="340"/><line x1="0" y1="380" x2="520" y2="380"/>
-        </g>
-        <g transform="translate(318 12)">
-          <rect width="184" height="28" rx="14" fill="var(--accent-wash)"/>
-          <circle cx="16" cy="14" r="5" fill="#34a853"/>
-          <text x="30" y="19" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--accent-ink)">2 devices, live</text>
-        </g>
-        <rect x="34" y="64" width="176" height="36" rx="4" fill="var(--mark)" opacity=".75"/>
-        <text x="40" y="92" class="hand" font-size="30" fill="var(--ink)">Derivatives</text>
-        <text x="40" y="172" class="hand" font-size="30" fill="var(--accent)">f(x) = x²</text>
-        <text x="196" y="172" class="hand" font-size="30" fill="var(--accent)">→</text>
-        <text x="240" y="172" class="hand" font-size="30" fill="var(--accent)">f′(x) = 2x</text>
-        <g transform="translate(400 160)"><circle r="14" fill="#34a853"/><path d="M-6 0l4.5 4.5L7-5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
-        <path class="ink draw d3" stroke="var(--ink)" stroke-width="3" d="M44 222c6-14 12-14 14 0s8 6 12-4m10 4c4-12 10-12 12 2m6-6l14-4m10 8c6-8 10-8 12 0s6 4 10-2m10 6c4-10 10-10 12 0m18-8c4 10 8 12 12 2m10 2c6-10 12-8 12 2m10-2c4-6 12-8 14 2m-218 36c10-4 18-8 26-6s10 8 18 6 14-8 24-6 12 8 22 6 14-6 22-6"/>
-        <rect class="ink draw d4" x="290" y="206" width="196" height="86" rx="4" stroke="var(--accent)" stroke-width="3"/>
-        <text x="306" y="236" font-family="var(--serif)" font-size="18" fill="var(--ink)">Rate of change</text>
-        <text x="306" y="262" font-family="var(--sans)" font-size="13" fill="var(--ink-soft)">Slope of the tangent line</text>
-        <text x="306" y="280" font-family="var(--sans)" font-size="13" fill="var(--ink-soft)">at one point of the curve.</text>
-        <path d="M44 372V316M44 372H250" stroke="var(--ink-soft)" stroke-width="2" fill="none"/>
-        <path class="ink draw d4" stroke="var(--accent)" stroke-width="3.4" d="M48 366C90 366 100 320 140 332s60 36 106-30"/>
-        <line x1="108" y1="318" x2="188" y2="342" stroke="#d93025" stroke-width="2.6" stroke-dasharray="6 5"/>
-        <circle cx="140" cy="332" r="5" fill="#d93025"/>
-        <g transform="translate(392 330)">
-          <path d="M0 0l16 6-7 3-3 7z" fill="#a142f4"/>
-          <rect x="14" y="16" width="58" height="22" rx="11" fill="#a142f4"/>
-          <text x="43" y="31" text-anchor="middle" font-family="var(--sans)" font-size="12" font-weight="700" fill="#fff">Masha</text>
-        </g>
-      </svg>
-    </div>
-  </div>
-</div>
-
-<div class="platforms">
-  <div class="wrap">
-    <span>Runs on</span>
-    <span class="chip">Linux</span><span class="chip">Windows</span><span class="chip">macOS</span><span class="chip">Android</span><span class="chip">iOS</span>
-  </div>
-</div>
-
-<!-- features -->
-<section id="features">
-  <div class="wrap">
-    <div class="head reveal">
-      <div class="kicker">Everything in one place</div>
-      <h2>A notebook that does more than hold your handwriting</h2>
-      <p>Draw, type, annotate and import. Then let the app help you find, check, review and share what you have made.</p>
-    </div>
-
-    <div class="grid">
-      <a class="card full callout reveal" href="#sync">
-        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.3 11l9.4-4M7.3 13l9.4 4"/></svg></div>
-        <div>
-          <h3>Syncs directly between your devices</h3>
-          <p>No account and no cloud in the middle. Your devices find each other, prove who they are, and swap notes over a direct, encrypted connection. Open a note on two of them and they follow each other live. <span class="more-link">How it syncs →</span></p>
-        </div>
-      </a>
-      <article class="card reveal">
-        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></div>
-        <h3>A pen that behaves</h3>
-        <p>Pressure-sensitive lines, a ring where the pen hovers, side-button actions and palm rejection. Rough lines snap to straight ones, and closed drawings become clean shapes.</p>
-      </article>
-      <article class="card reveal">
-        <div class="ico"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div>
-        <h3>PDFs are first-class</h3>
-        <p>Start a note around any PDF, annotate it, search its text, and on the desktop edit and translate the text inside it. Export your work back out as a PDF.</p>
-      </article>
-      <article class="card reveal">
-        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></div>
-        <h3>Ask your notes</h3>
-        <p>An assistant answers from everything you have written and names the notes and pages it used, so you can tap through to check. It runs on your device by default.</p>
-      </article>
-      <article class="card reveal">
-        <div class="ico"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></div>
-        <h3>Checks your maths</h3>
-        <p>Write a worked solution by hand and see a tick or a cross beside each line a moment later, with what is wrong and what it should be.</p>
-      </article>
-      <article class="card reveal">
-        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="8" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7l8 1M7 8l4 8M17 10l-4 6"/></svg></div>
-        <h3>A graph of what you know</h3>
-        <p>Turn the facts in your notes into a graph of topics. Study any branch with flashcards, a quiz graded by the AI, or questions answered from those facts alone.</p>
-      </article>
-      <article class="card reveal">
-        <div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
-        <h3>Locks that mean it</h3>
-        <p>Hide a note behind a passcode, or encrypt it completely with AES-256. Open it with your fingerprint or face if you allow that.</p>
-      </article>
-      <article class="card wide reveal">
-        <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/><path d="M7 3v6M16 9v6M10 15v6"/></svg></div>
-        <h3>Calendar, tasks and reminders</h3>
-        <p>Events from a CalDAV server or your phone, tasks with due dates mirrored onto the calendar, reminders that repeat, and action items the AI finds in your notes dropped straight into your week. A weekly review gathers what you wrote, what is still open and what deserves another look.</p>
-      </article>
-      <article class="card reveal">
-        <div class="ico"><svg viewBox="0 0 24 24"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg></div>
-        <h3>Extensions</h3>
-        <p>Add tools and automations written in JavaScript. They run sandboxed, with no permissions until you grant them, or describe what you want and let the AI draft one.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- write -->
-<section class="alt" id="write">
-  <div class="wrap">
-    <div class="split">
-      <div class="reveal">
-        <div class="kicker">Write</div>
-        <h3>Handwriting that turns into text and formulas</h3>
-        <p>Circle a block of writing and convert it to text, or a handwritten formula to LaTeX. Ahead-of-time reading means the result is already there when you ask for it.</p>
-        <ul class="ticks">
-          <li>Scan a page with the camera: corners found, straightened and cleaned up, text read</li>
-          <li>Mind maps and flowcharts from an indented list</li>
-          <li>Search across titles, text boxes and PDF text, with regular expressions</li>
-          <li>Two notes side by side, and a presentation mode with a laser pointer</li>
-        </ul>
-      </div>
-      <div class="panel reveal" aria-label="Example of the maths check">
-        <div class="row"><span class="tick">✓</span> 3x + 6 = 15 <small>Starting point</small></div>
-        <div class="row"><span class="tick">✓</span> 3x = 9 <small>Subtracted 6</small></div>
-        <div class="row"><span class="cross">✕</span> x = 6 <small>Does not follow</small></div>
-        <div class="fix">9 ÷ 3 = 3, so the last line should read <b>x = 3</b>.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- how sync works -->
-<section id="sync">
-  <div class="wrap">
-    <div class="split">
-      <div class="reveal">
-        <div class="kicker">Peer-to-peer sync</div>
-        <h2 class="big">Your devices talk to each other, not to a server</h2>
-        <p>A small signalling server introduces your devices, the way a friend introduces two people. Then they connect directly over WebRTC and your notes go from one to the other, encrypted. The server never sees them.</p>
-        <ul class="ticks">
-          <li>Add a device with a link or QR code. There is no account to make</li>
-          <li>Same notes, folders and settings on every device</li>
-          <li>Open a note on two of your devices and they follow each other live</li>
-          <li>Never online together? Sync through an encrypted cloud folder instead</li>
-        </ul>
-      </div>
-
-      <div class="panel diagram reveal">
-        <svg viewBox="0 0 520 400" role="img" aria-label="Three devices connected directly to one another with encrypted links, and a signalling server above them that only introduces them">
-          <!-- introductions -->
-          <g stroke="var(--ink-soft)" stroke-width="1.6" stroke-dasharray="4 6" fill="none" opacity=".6">
-            <path d="M215 70L95 170"/><path d="M260 70V170"/><path d="M305 70L425 170"/>
-          </g>
-          <rect x="165" y="14" width="190" height="56" rx="14" fill="var(--bg-alt)" stroke="var(--line)"/>
-          <text x="260" y="38" text-anchor="middle" font-family="var(--sans)" font-size="14" font-weight="700" fill="var(--ink)">Signalling server</text>
-          <text x="260" y="57" text-anchor="middle" font-family="var(--sans)" font-size="12" fill="var(--ink-soft)">introductions, sealed</text>
-          <text x="150" y="118" text-anchor="middle" font-family="var(--sans)" font-size="11" fill="var(--ink-soft)">“hello”</text>
-          <text x="400" y="118" text-anchor="middle" font-family="var(--sans)" font-size="11" fill="var(--ink-soft)">“hello”</text>
-
-          <!-- direct links -->
-          <g class="link" fill="none" stroke="var(--accent)" stroke-width="3.2" stroke-linecap="round">
-            <path d="M115 262Q185 322 238 284"/>
-            <path d="M282 284Q335 322 405 262"/>
-            <path d="M90 262C90 384 430 384 430 262"/>
-          </g>
-          <text x="260" y="374" text-anchor="middle" font-family="var(--sans)" font-size="13" font-weight="700" fill="var(--accent-ink)">direct · encrypted · your notes</text>
-
-          <!-- devices -->
-          <g>
-            <rect x="20" y="170" width="140" height="92" rx="12" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>
-            <text x="34" y="192" font-family="var(--sans)" font-size="12" font-weight="700" fill="var(--ink)">Laptop</text>
-            <path d="M34 208h112M34 222h84M34 236h98" stroke="var(--line)" stroke-width="3" stroke-linecap="round"/>
-            <path d="M34 250c14-8 22 6 36-2" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" fill="none"/>
-          </g>
-          <g>
-            <rect x="225" y="170" width="70" height="112" rx="14" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>
-            <text x="260" y="192" text-anchor="middle" font-family="var(--sans)" font-size="12" font-weight="700" fill="var(--ink)">Phone</text>
-            <path d="M238 208h44M238 222h30M238 236h40" stroke="var(--line)" stroke-width="3" stroke-linecap="round"/>
-            <path d="M238 258c8-8 14 6 24-2" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" fill="none"/>
-          </g>
-          <g>
-            <rect x="360" y="170" width="140" height="92" rx="12" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>
-            <text x="374" y="192" font-family="var(--sans)" font-size="12" font-weight="700" fill="var(--ink)">Tablet</text>
-            <path d="M374 208h112M374 222h84M374 236h98" stroke="var(--line)" stroke-width="3" stroke-linecap="round"/>
-            <path d="M374 250c14-8 22 6 36-2" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" fill="none"/>
-          </g>
-        </svg>
-      </div>
-    </div>
-
-    <div class="flow how reveal">
-      <div class="step"><h3>Link</h3><p>The new device scans a QR code or opens a link. Both screens show the same six digits, and you say yes on the first one.</p></div>
-      <div class="step"><h3>Prove</h3><p>Each device holds a private key that never leaves it. Every time two devices meet, each proves who it is.</p></div>
-      <div class="step"><h3>Connect</h3><p>The devices open a direct WebRTC connection. Your notes travel over it, not through the server.</p></div>
-      <div class="step"><h3>Merge</h3><p>They compare what each has and swap what is new. The newer note wins, and an edit made on both sides is kept as a copy.</p></div>
-    </div>
-
-    <div class="grid sync-grid">
-      <article class="card reveal">
-        <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3m4 0v4h-4m-3-3v3"/></svg></div>
-        <h3>Add a device in seconds</h3>
-        <p>Scan a QR code or follow a link. Matching six-digit codes on both screens make sure nobody is sitting in the middle. Until you confirm, nothing is imported.</p>
-      </article>
-      <article class="card reveal">
-        <div class="ico"><svg viewBox="0 0 24 24"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></div>
-        <h3>Live between your own devices</h3>
-        <p>With automatic sync on, a note open on two of your devices is worked on live. Draw on the tablet and it appears on the laptop, with no link and nobody to approve it.</p>
-      </article>
-      <article class="card reveal">
-        <div class="ico"><svg viewBox="0 0 24 24"><path d="M18 10a6 6 0 0 0-11.5-2A4.5 4.5 0 0 0 7 17h11a4 4 0 0 0 0-8z"/></svg></div>
-        <h3>Never online together?</h3>
-        <p>Sync through a cloud folder on Nextcloud, S3, Dropbox or OneDrive. Files are encrypted by default, so the provider holds data nobody can read.</p>
-      </article>
-      <article class="card reveal">
-        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
-        <h3>Nothing gets lost</h3>
-        <p>Edit the same note on two devices and the newer one wins, while the older is kept as “Title (from before the sync)”. If a connection drops halfway, the next meeting finishes the job.</p>
-      </article>
-      <article class="card reveal">
-        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></div>
-        <h3>Choose how often</h3>
-        <p>Sync only when you press the button, look for your devices from time to time, or stay connected so they always find each other. Automatic sync is opt-in.</p>
-      </article>
-      <article class="card reveal">
-        <div class="ico"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h.01M6 17.5h.01"/></svg></div>
-        <h3>Run your own server</h3>
-        <p>The signalling server comes in three interchangeable versions: Cloudflare Workers, Node and Dart. Point the app at yours in Settings, and it can test the address before it uses it.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- together -->
-<section class="alt" id="together">
-  <div class="wrap">
-    <div class="split">
-      <div class="reveal">
-        <div class="kicker">Together</div>
-        <h2 class="big">The same direct connection, for working with other people</h2>
-        <p>Start a live session from a note, send the invite link, and let people in when they ask. Everything drawn or written shows up for everyone. Both screens show the same six digits, so you know who you let in.</p>
-        <ul class="ticks">
-          <li>The link carries a secret after the <code>#</code>, which never reaches a server</li>
-          <li>See who is looking at which page</li>
-          <li>Offline? Share a sealed copy through your cloud and merge changes when you meet again</li>
-          <li>Invite people who have an account at the same cloud service, with <em>Can view</em> or <em>Can edit</em></li>
-        </ul>
-      </div>
-      <div class="panel reveal" aria-label="Example of a join request">
-        <div class="avatars"><span style="background:#4285f4">N</span><span style="background:#a142f4">M</span><span style="background:#34a853">J</span></div>
-        <b>Masha wants to join “Lecture 4”</b>
-        <div class="code">482 913</div>
-        <p style="color:var(--ink-soft);font-size:14px;text-align:center">Check that this code matches on both screens</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- privacy -->
-<section class="dark" id="private">
-  <div class="wrap">
-    <div class="head reveal">
-      <div class="kicker">What the server sees</div>
-      <h2>A server that only makes introductions</h2>
-      <p>Your notes go from device to device. The signalling server helps your devices find each other, and it sees very little while it does.</p>
-    </div>
-    <div class="cols">
-      <div class="col reveal"><h3>Notes never pass through it</h3><p>They travel over the direct connection, which WebRTC encrypts once more. If a relay is needed, it only carries sealed bytes.</p></div>
-      <div class="col reveal"><h3>Sealed introductions</h3><p>Every message to the server is sealed with XChaCha20-Poly1305 and padded to a multiple of 4096 bytes, so a greeting and an offer look alike.</p></div>
-      <div class="col reveal"><h3>A new room every day</h3><p>The room is named after a key that changes daily, so the server cannot tell that the same profile came back tomorrow.</p></div>
-      <div class="col reveal"><h3>Only your devices get in</h3><p>Each device has a private key that never leaves it. Anyone without a matching key on your list is refused, even with the link.</p></div>
-    </div>
-    <div class="quote reveal">
-      <b>uninotes://join?s=</b>wss://your-server<b>#</b>7Qk2…<span aria-hidden="true">   ← </span>everything after the # stays on your device
-    </div>
-    <p class="fine reveal">What it can still see: that a device holding your secret is online, and that device’s IP address. Run your own server to keep even that to yourself.</p>
-  </div>
-</section>
-
-<!-- study -->
-<section id="study">
-  <div class="wrap">
-    <div class="head reveal">
-      <div class="kicker">Study</div>
-      <h2>From a page of scribbles to something you remember</h2>
-      <p>The same notes feed a whole study loop, with nothing to copy out by hand.</p>
-    </div>
-    <div class="flow">
-      <div class="step reveal"><h3>Capture</h3><p>Write, record a meeting and have it transcribed, scan a page, or clip a web article into your Inbox.</p></div>
-      <div class="step reveal"><h3>Understand</h3><p>Ask for a summary, a study guide, a presentation or action items. Each is made once and kept with the note.</p></div>
-      <div class="step reveal"><h3>Practise</h3><p>Flashcards and quizzes from your own notes, scheduled with spaced repetition so weak ones come back first.</p></div>
-      <div class="step reveal"><h3>Review</h3><p>A weekly review collects what changed, what is still open and which older notes are worth another look.</p></div>
-    </div>
-    <div class="more reveal">
-      <span>Backlinks and @mentions</span><span>Nested tags</span><span>Note history and diff</span><span>Citations</span><span>Spell checking</span>
-      <span>Read aloud</span><span>Translate a note</span><span>Templates</span><span>Trash with 30-day restore</span><span>English and German</span>
-      <span>Larger text, higher contrast, less motion</span>
-    </div>
-  </div>
-</section>
-
-<!-- open source -->
-<section class="alt" id="open">
-  <div class="wrap">
-    <div class="split">
-      <div class="reveal">
-        <div class="kicker">Open source</div>
-        <h3>Built in the open</h3>
-        <p>UniNotes is open-source software. That matters most for an app that says your notes stay between your devices: you can read the sync and encryption code yourself. Build it, report a problem or send a fix. The architecture, the extension API and the sync design are documented in the repository.</p>
-        <p><a class="btn" href="https://github.com/nfa04/notes">View the source on GitHub</a></p>
-      </div>
-      <div class="panel reveal" aria-label="Build commands">
-        <div class="cipher">$ git clone https://github.com/nfa04/notes<br>$ cd notes<br>$ flutter pub get<br>$ flutter run -d linux</div>
-        <p style="color:var(--ink-soft);font-size:14px;margin-top:14px">One Flutter code base for Linux, Windows, macOS, Android and iOS.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- download -->
-<section id="download">
-  <div class="wrap">
-    <div class="head reveal">
-      <div class="kicker">Get UniNotes</div>
-      <h2>Pick your devices</h2>
-      <p>The same app everywhere. Install it on all of your devices and they will find each other.</p>
-    </div>
-    <div class="dl reveal">
-      <a href="https://github.com/nfa04/notes/releases"><strong>Android</strong><span>APK and app bundle</span></a>
-      <a href="https://github.com/nfa04/notes/releases"><strong>iOS</strong><span>Unsigned .ipa</span></a>
-      <a href="https://github.com/nfa04/notes/releases"><strong>macOS</strong><span>App bundle</span></a>
-      <a href="https://github.com/nfa04/notes/releases"><strong>Windows</strong><span>x64</span></a>
-      <a href="https://github.com/nfa04/notes/releases"><strong>Linux</strong><span>Flatpak</span></a>
-    </div>
-    <p class="note reveal">Builds are produced by the project’s GitHub workflow. Some features need an optional model download from Settings, such as handwriting, formulas, text recognition and speech.</p>
-  </div>
-</section>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav"><div class="wrap">
+<a class="brand" href="#top" aria-label="Notation home"><svg viewBox="248 188 548 672" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M300 760V280L690 590" stroke-width="84"/><path d="M640 240a50 50 0 0 1 100 0V600L690 810L640 600z" stroke-width="40"/></svg>Notation</a>
+<nav aria-label="Main"><ul><li><a href="#handwriting">Write</a></li><li><a href="#study">Study</a></li><li><a href="#sync">Sync</a></li><li><a href="#privacy">Privacy</a></li><li><a href="install.html">Install</a></li><li><a href="https://github.com/nfa04/notation">Source</a></li></ul></nav>
+</div></header>
+<main id="main">
+<section class="hero" id="top"><div class="wrap">
+<span class="version">Early beta, version 0.1.0</span>
+<h1>Write by hand. Find it, check it, keep it.</h1>
+<p class="lede">Notation is a note-taking and PDF app for the pen and the keyboard. It reads your handwriting, runs its AI on your own device, and syncs your devices with each other without an account.</p>
+<div class="cta"><a class="btn primary" href="#download">Download</a><a class="btn" href="live/">Use on the web</a></div>
+<ul class="facts"><li>Open source</li><li>No account</li><li>AI on your device</li></ul>
+<div class="hero-shots"><figure class="shot dsk"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="img/screens/phone/dark/dashboard.png"><source media="(max-width: 600px)" srcset="img/screens/phone/light/dashboard.png"><source media="(prefers-color-scheme: dark)" srcset="img/screens/desktop/dark/dashboard.png"><img src="img/screens/desktop/light/dashboard.png" alt="The Notation library on a desktop: notes in folders, with a sidebar and a search field" width="1600" height="1000" loading="eager" decoding="async"></picture></figure><figure class="shot phone extra"><picture><source media="(prefers-color-scheme: dark)" srcset="img/screens/phone/dark/note-ink.png"><img src="img/screens/phone/light/note-ink.png" alt="A handwritten note open on a phone" width="600" height="1200" loading="eager" decoding="async"></picture></figure></div>
+</div></section>
+<section class="sec" id="pen" aria-labelledby="pen-h"><div class="wrap sec-grid">
+<div class="text"><span class="label">Pen</span><h2 id="pen-h">A pen that feels like a pen</h2>
+<p>Pressure, tilt, a ring where the pen hovers, palm rejection and side-button actions. Rough lines snap straight and closed drawings become clean shapes. Lasso a block of writing and drag it away.</p></div>
+<div><figure class="draw"><svg viewBox="0 0 600 150" role="img" aria-label="Three small drawings: a line that gets thicker as the pen presses harder, a rough line made straight, and a rough circle">
+<text x="16" y="20" class="m">Pressure</text>
+<path d="M16 100C36 64 60 44 92 48" stroke-width="1.2"/><path d="M92 48C122 54 134 88 160 94" stroke-width="3.5"/><path d="M160 94C188 100 204 72 220 44" stroke-width="6.5"/>
+<text x="248" y="20" class="m">Rough line, straightened</text>
+<path class="dash" d="M248 100C268 78 280 108 300 88C318 70 330 96 348 80C364 66 376 82 392 70"/><path d="M248 124H392"/>
+<text x="424" y="20" class="m">Rough circle, clean circle</text>
+<path class="dash" d="M424 90C432 66 470 62 476 88C482 116 450 128 432 116C424 110 422 100 424 90"/><path d="M496 90h10" class="m"/><circle cx="534" cy="90" r="26"/>
+</svg></figure></div>
+</div></section>
+<section class="sec" id="handwriting" aria-labelledby="handwriting-h"><div class="wrap sec-stack">
+<div class="text"><span class="label">Handwriting to text</span><h2 id="handwriting-h">Your handwriting becomes text</h2>
+<p>Circle a block and turn it into text, or a handwritten formula into LaTeX. The app reads in the background, so the text is ready when you ask. Words it is unsure of are underlined. Search finds your handwriting, and the camera scans paper pages: corners straightened, text read.</p></div>
+<div><figure class="shot dsk"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="img/screens/phone/dark/note-ink.png"><source media="(max-width: 600px)" srcset="img/screens/phone/light/note-ink.png"><source media="(prefers-color-scheme: dark)" srcset="img/screens/desktop/dark/note-ink.png"><img src="img/screens/desktop/light/note-ink.png" alt="A page of handwriting on a desktop, with a pen toolbar and a block of writing selected" width="1600" height="1000" loading="lazy" decoding="async"></picture></figure></div>
+</div></section>
+<section class="sec" id="pdf" aria-labelledby="pdf-h"><div class="wrap sec-stack">
+<div class="text"><span class="label">PDFs</span><h2 id="pdf-h">PDFs are part of the note</h2>
+<p>Annotate lecture slides and papers, search their text, edit and translate the text inside them, and put several PDFs in one note. Export the PDF with your handwriting searchable.</p></div>
+<div><figure class="shot dsk"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="img/screens/phone/dark/pdf.png"><source media="(max-width: 600px)" srcset="img/screens/phone/light/pdf.png"><source media="(prefers-color-scheme: dark)" srcset="img/screens/desktop/dark/pdf.png"><img src="img/screens/desktop/light/pdf.png" alt="A PDF page with a highlighted line and handwriting in the margin" width="1600" height="1000" loading="lazy" decoding="async"></picture></figure></div>
+</div></section>
+<section class="sec" id="documents" aria-labelledby="documents-h"><div class="wrap sec-stack">
+<div class="text"><span class="label">Written documents</span><h2 id="documents-h">When the page should be a document</h2>
+<p>Headings, lists, tables, code, formulas, footnotes and citations, with ink and pictures in the same note. Margins on a ruler, page sizes from A5 to A3, headers, footers and tracked changes. Export to PDF, Word, a web page, Markdown, plain text or LaTeX.</p></div>
+<div><figure class="shot dsk"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="img/screens/phone/dark/document.png"><source media="(max-width: 600px)" srcset="img/screens/phone/light/document.png"><source media="(prefers-color-scheme: dark)" srcset="img/screens/desktop/dark/document.png"><img src="img/screens/desktop/light/document.png" alt="A document note with a heading, a list and a formula" width="1600" height="1000" loading="lazy" decoding="async"></picture></figure></div>
+</div></section>
+<section class="sec" id="maths" aria-labelledby="maths-h"><div class="wrap">
+<span class="label">Maths and diagrams</span><h2 id="maths-h">Check your working. Draw what you mean.</h2>
+<div class="draw-pair" style="margin-top:32px">
+<div class="text"><p>Write a solution by hand and see a tick or a cross beside each line, with what it should be. It knows fractions, powers, roots, sums, matrices, inequalities, modular arithmetic, units and statistics.</p><figure class="draw"><svg viewBox="0 0 360 160" role="img" aria-label="Handwritten working with a tick beside each correct line and a cross beside the wrong one, with the correction written next to it">
+<text x="14" y="30">x² − 5x + 6 = 0</text><path d="M214 24l5 6 10-14" /><text x="14" y="62">(x − 2)(x − 3) = 0</text><path d="M214 56l5 6 10-14"/>
+<text x="14" y="94">x = 2  or  x = 4</text><path d="M214 80l12 14M226 80l-12 14"/><text x="244" y="94" class="m">x = 3, not 4</text>
+<path class="m" d="M14 112H340"/><text x="14" y="140">A · B = [1 2; 0 1] · [3 0; 1 4] = [5 8; 1 4]</text><path d="M330 134l5 6 10-14"/>
+</svg><figcaption>A tick or a cross beside each line, and what it should be.</figcaption></figure></div>
+<div class="text"><p>Make mind maps, flowcharts, automata, trees and graphs from a typed list or from your sketch. Run a word through an automaton, or find a shortest path.</p><figure class="draw"><svg viewBox="0 0 360 140" role="img" aria-label="A finite automaton with three states, the last one accepting">
+<circle cx="70" cy="90" r="24"/><text x="62" y="95">q0</text><path d="M16 90h30"/><path d="M40 84l6 6-6 6"/>
+<circle cx="190" cy="90" r="24"/><text x="182" y="95">q1</text>
+<circle cx="310" cy="90" r="24"/><circle cx="310" cy="90" r="19"/><text x="302" y="95">q2</text>
+<path d="M94 90h72"/><path d="M160 84l6 6-6 6"/><text x="125" y="82" class="m">a</text>
+<path d="M214 90h72"/><path d="M280 84l6 6-6 6"/><text x="246" y="82" class="m">b</text>
+<path d="M178 68C170 30 210 30 202 68"/><text x="186" y="34" class="m">a</text>
+</svg><figcaption>Type the states, get the drawing.</figcaption></figure></div>
+</div></div></section>
+<section class="sec" id="study" aria-labelledby="study-h"><div class="wrap sec-stack">
+<div class="text"><span class="label">Studying</span><h2 id="study-h">Study from what you wrote</h2>
+<p>Flashcards with spaced repetition (FSRS), cloze cards and covered parts of a page. Quizzes, courses with grades, timed practice exams, and study plans that put sessions on a calendar. Transcripts of lectures from caption files or a recording. Export to Anki.</p>
+<p class="muted small">Or ask the graph of your notes: turn the facts you wrote into topics, and study any branch.</p></div>
+<div><div class="shots-mixed"><figure class="shot dsk"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="img/screens/phone/dark/review-question.png"><source media="(max-width: 600px)" srcset="img/screens/phone/light/review-question.png"><source media="(prefers-color-scheme: dark)" srcset="img/screens/desktop/dark/review-question.png"><img src="img/screens/desktop/light/review-question.png" alt="A flashcard review on a desktop showing a question" width="1600" height="1000" loading="lazy" decoding="async"></picture></figure><figure class="shot phone extra"><picture><source media="(prefers-color-scheme: dark)" srcset="img/screens/phone/dark/review-answer.png"><img src="img/screens/phone/light/review-answer.png" alt="The answer side of a flashcard on a phone" width="600" height="1200" loading="lazy" decoding="async"></picture></figure></div></div>
+</div></section>
+<section class="sec" id="assistant" aria-labelledby="assistant-h"><div class="wrap sec-grid flip">
+<div class="text"><span class="label">Ask your notes</span><h2 id="assistant-h">An assistant that reads what you wrote</h2>
+<p>It answers from your notes and names the pages it used. It runs on your device unless you add an outside provider yourself. In Agent mode it changes things only after you allow each kind of change: Allow, Allow for this chat, or Don&rsquo;t allow.</p></div>
+<div><figure class="draw"><svg viewBox="0 0 410 170" role="img" aria-label="A question and an answer that names the two pages it came from">
+<rect x="16" y="14" width="250" height="38" rx="6"/><text x="30" y="38">When is the chemistry exam?</text>
+<rect x="94" y="68" width="300" height="86" rx="6"/><rect class="mk" x="108" y="82" width="170" height="16"/><text x="108" y="95">Exam on 14 January, room B2.</text>
+<text x="108" y="122" class="m">Chemistry, page 3</text><text x="108" y="142" class="m">Timetable, page 1</text>
+</svg><figcaption>The answer names the pages it used.</figcaption></figure></div>
+</div></section>
+<section class="sec" id="privacy" aria-labelledby="privacy-h"><div class="wrap sec-grid">
+<div class="text"><span class="label">Privacy</span><h2 id="privacy-h">Your notes stay on your devices</h2>
+<p>No account, no ads, no analytics. Handwriting, maths, speech and the assistant run on the device. Lock a note with a passcode or a passphrase and it is encrypted with AES-256. Locked notes stay out of search and out of any agent&rsquo;s reach.</p>
+<p>Nothing leaves unless you set up a service or a provider. <a href="privacy.html">Read the privacy policy</a>.</p></div>
+<div><figure class="draw" style="max-width:240px"><svg viewBox="0 0 190 180" role="img" aria-label="A padlock over a note">
+<rect x="40" y="20" width="110" height="140" rx="6"/><path class="m" d="M58 50h74M58 66h60M58 82h70M58 98h40"/>
+<rect x="96" y="96" width="64" height="52" rx="6" fill="var(--page)"/><path d="M110 96V82a18 18 0 0 1 36 0v14"/><circle cx="128" cy="122" r="5"/>
+</svg></figure>
+<div class="table-wrap" style="margin-top:16px"><table class="facts-table"><thead><tr><th>What leaves the device</th><th>When</th></tr></thead><tbody>
+<tr><td>Nothing</td><td>By default</td></tr>
+<tr><td>Signalling server</td><td>Only to introduce devices for sync or a live session. It sees sealed bytes.</td></tr>
+<tr><td>Downloads</td><td>When you switch on a model or a dictionary</td></tr>
+<tr><td>Services you add</td><td>A cloud folder, an AI provider, a calendar</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="sec" id="sync" aria-labelledby="sync-h"><div class="wrap sec-grid">
+<div class="text"><span class="label">Sync</span><h2 id="sync-h">Sync without a middle man</h2>
+<p>Pair a device with a link or a QR code, then compare six digits on both screens. Your devices connect directly and encrypted. Open a note on two of them and they follow each other live.</p>
+<p>A note edited on two devices is merged piece by piece; only a real clash is kept as a copy. A device you remove loses access. Large PDFs and pictures sync apart from the notes and a cut connection picks up where it stopped.</p>
+<p>Never online together? Sync through an encrypted folder on your own Nextcloud, S3, Dropbox or OneDrive. A small signalling server only introduces the devices; you can run your own (Cloudflare Workers, Node or Dart). The details are in the <a href="https://github.com/nfa04/notation/blob/main/docs/profile-sync.md">sync document</a>.</p></div>
+<div><figure class="draw"><svg viewBox="0 0 420 310" role="img" aria-label="Three devices linked directly to one another with solid lines, and a signalling server above them linked with dashed lines that only introduces them">
+<rect x="150" y="14" width="140" height="38" rx="6"/><text x="168" y="38">signalling server</text>
+<rect x="24" y="170" width="92" height="64" rx="6"/><rect x="182" y="196" width="76" height="40" rx="6" transform="translate(0 0)"/><rect x="342" y="160" width="46" height="76" rx="8"/>
+<text x="40" y="208" class="m">laptop</text><text x="194" y="220" class="m">tablet</text><text x="344" y="254" class="m">phone</text>
+<path class="dash m" d="M70 170C100 110 170 70 190 52"/><path class="dash m" d="M220 196V52"/><path class="dash m" d="M365 160C340 110 290 70 262 52"/>
+<path d="M116 205C140 205 160 215 182 215"/><path d="M258 215C290 215 310 205 342 205"/>
+<path d="M70 240C150 280 290 280 365 270"/>
+<text x="40" y="104" class="m">introduces</text><text x="150" y="298" class="m">direct, encrypted</text>
+</svg><figcaption>Dashed: the introduction. Solid: your notes.</figcaption></figure></div>
+</div></section>
+<section class="sec" id="together" aria-labelledby="together-h"><div class="wrap sec-grid flip">
+<div class="text"><span class="label">Working with others</span><h2 id="together-h">Share a note live or as a copy</h2>
+<p>Start a live session from any note: you let people in when they ask, and you both compare six digits. See who is looking at which page. Or share a sealed copy through your cloud and merge changes when you meet again.</p><p>You can also share with someone at the same cloud service. That service can read those files.</p></div>
+<div><figure class="draw"><svg viewBox="0 0 300 180" role="img" aria-label="A dialog asking whether six digits match before someone is let into a shared note">
+<rect x="20" y="14" width="260" height="150" rx="8"/><text x="38" y="42">Someone wants to join</text>
+<text x="38" y="66" class="m">Do the digits match on both screens?</text>
+<g><rect x="38" y="82" width="28" height="36" rx="6"/><rect x="72" y="82" width="28" height="36" rx="6"/><rect x="106" y="82" width="28" height="36" rx="6"/><rect x="140" y="82" width="28" height="36" rx="6"/><rect x="174" y="82" width="28" height="36" rx="6"/><rect x="208" y="82" width="28" height="36" rx="6"/></g>
+<text x="46" y="106">4</text><text x="80" y="106">0</text><text x="114" y="106">7</text><text x="148" y="106">1</text><text x="182" y="106">9</text><text x="216" y="106">3</text>
+<rect x="38" y="130" width="64" height="24" rx="6"/><text x="50" y="146">Let in</text><rect x="110" y="130" width="64" height="24" rx="6" class="m"/><text x="122" y="146" class="m">Refuse</text>
+</svg></figure></div>
+</div></section>
+<section class="sec" id="organise" aria-labelledby="organise-h"><div class="wrap sec-stack">
+<div class="text"><span class="label">Organise</span><h2 id="organise-h">Find things again</h2>
+<p>Folders, nested tags, favourites, backlinks and @mentions, tabs and two notes side by side. Search with regular expressions. History with a diff, and a trash that keeps notes for 30 days.</p>
+<p>A calendar with your own calendars, CalDAV and phone calendars, tasks and reminders, and the to-do lines found in your notes. Back up the whole library to one file, optionally with a passphrase. Import from Obsidian, Notion and others.</p></div>
+<div><div class="shots-mixed"><figure class="shot dsk"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="img/screens/phone/dark/calendar.png"><source media="(max-width: 600px)" srcset="img/screens/phone/light/calendar.png"><source media="(prefers-color-scheme: dark)" srcset="img/screens/desktop/dark/calendar.png"><img src="img/screens/desktop/light/calendar.png" alt="The calendar on a desktop with events and tasks in a week" width="1600" height="1000" loading="lazy" decoding="async"></picture></figure><figure class="shot phone extra"><picture><source media="(prefers-color-scheme: dark)" srcset="img/screens/phone/dark/folders.png"><img src="img/screens/phone/light/folders.png" alt="A phone showing a strip of folders above the notes" width="600" height="1200" loading="lazy" decoding="async"></picture></figure></div></div>
+</div></section>
+<section class="sec" id="automate" aria-labelledby="automate-h"><div class="wrap sec-grid">
+<div class="text"><span class="label">Automation and extensions</span><h2 id="automate-h">Make it do things for you</h2>
+<p>Rules: when a calendar event starts or a note closes, make a note, tag it, file it, make flashcards. Every run is logged and what can be undone has a Take back button. Describe a rule in your own words and the assistant writes it, switched off.</p>
+<p>Extensions are written in JavaScript and have no permissions until you grant them. They come from a store whose list is signed. On a desktop, Claude Code or any MCP program can use your notes; it never sees locked notes and asks you before it deletes or overwrites anything.</p></div>
+<div><figure class="draw"><svg viewBox="0 0 332 180" role="img" aria-label="A rule card: when a calendar event starts, make a note, tag it and make flashcards, with a log line and a Take back button">
+<rect x="16" y="14" width="300" height="150" rx="8"/>
+<text x="34" y="42" class="m">WHEN</text><text x="100" y="42">a calendar event starts</text>
+<path class="m" d="M16 56H316"/>
+<text x="34" y="82" class="m">THEN</text><text x="100" y="82">make a note, tag it</text><text x="100" y="104">make flashcards</text>
+<path class="m" d="M16 118H316"/>
+<text x="34" y="146" class="m">LOG</text><text x="100" y="146">Ran 09:00</text><rect x="214" y="130" width="84" height="22" rx="6"/><text x="226" y="145">Take back</text>
+</svg></figure></div>
+</div></section>
+<section class="sec" id="draw" aria-labelledby="draw-h"><div class="wrap sec-grid flip">
+<div class="text"><span class="label">Drawing</span><h2 id="draw-h">Also for sketching</h2>
+<p>Brushes you can design, layers, symmetry, rulers and perspective guides, stamps and a flipbook.</p></div>
+<div><figure class="draw"><svg viewBox="0 0 360 180" role="img" aria-label="Three stacked layers and three brush strokes of different widths">
+<path d="M20 70l80-34 80 34-80 34z"/><path d="M20 94l80 34 80-34" class="m"/><path d="M20 118l80 34 80-34" class="m"/>
+<path d="M215 40C240 20 260 70 285 44S320 24 340 52"/><path d="M215 76C240 56 260 106 285 80S320 60 340 88" stroke-width="3"/><path d="M215 112C240 92 260 142 285 116S320 96 340 124" stroke-width="5"/>
+<text x="215" y="156" class="m">brushes you can design</text><text x="20" y="168" class="m">layers</text>
+</svg></figure></div>
+</div></section>
+<section class="sec" id="download" aria-labelledby="download-h"><div class="wrap">
+<span class="label">Platforms</span><h2 id="download-h">Where it runs</h2>
+<p style="margin-top:16px;max-width:38em">Notation is an early beta, version 0.1.0: expect rough edges, and keep a backup of notes that matter. It is in five languages: English, German, French, Spanish and Italian. It is not in any app store yet (not Flathub, Google Play, the App Store or F-Droid).</p>
+<div class="table-wrap"><table><thead><tr><th>System</th><th>What you get</th><th>Download</th></tr></thead><tbody>
+<tr><td>Linux</td><td>Flatpak file, x86_64</td><td><a href="https://github.com/nfa04/notation/releases/latest/download/Notation-linux-x86_64.flatpak">Notation-linux-x86_64.flatpak</a></td></tr>
+<tr><td>Windows</td><td>Installer for x64, not signed</td><td><a href="https://github.com/nfa04/notation/releases/latest/download/Notation-windows-x64-setup.exe">Notation-windows-x64-setup.exe</a></td></tr>
+<tr><td>macOS</td><td>Disk image, not notarized</td><td><a href="https://github.com/nfa04/notation/releases/latest/download/Notation-macos.dmg">Notation-macos.dmg</a></td></tr>
+<tr><td>Android</td><td>APK, four builds</td><td><a href="https://github.com/nfa04/notation/releases/latest/download/Notation-android-arm64.apk">Notation-android-arm64.apk</a> (for most phones)</td></tr>
+<tr><td>iPhone and iPad</td><td>Through AltStore, not in the App Store</td><td><a href="install.html#ios">Steps</a></td></tr>
+<tr><td>Web</td><td>In the browser, no install. No extensions or agent connection there.</td><td><a href="live/">Open</a></td></tr>
+</tbody></table></div>
+<div class="cta"><a class="btn primary" href="https://github.com/nfa04/notation/releases/latest">Download from GitHub</a><a class="btn" href="install.html">Install steps</a></div>
+<p class="small muted" style="margin-top:16px">Some features need a model you download once from Settings: handwriting, formulas, text recognition and speech.</p>
+</div></section>
+<section class="sec" id="open" aria-labelledby="open-h"><div class="wrap">
+<span class="label">Open source</span><h2 id="open-h">Free software, AGPL-3.0</h2>
+<p style="margin-top:16px;max-width:38em">Read the code, build it yourself and report what goes wrong. Builds on the releases page are made by the project&rsquo;s GitHub workflow.</p>
+<pre><code>git clone https://github.com/nfa04/notation
+cd notation
+flutter run -d linux</code></pre>
+<p><a href="https://github.com/nfa04/notation">Source code</a> &middot; <a href="https://github.com/nfa04/notation/tree/main/docs">Documents</a> &middot; <a href="https://github.com/nfa04/notation/issues">Issues</a></p>
+</div></section>
 </main>
-
-<footer>
-  <div class="wrap">
-    <a class="brand" href="#top"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#4285f4"/><path d="M19 12h20l8 8v30a3 3 0 0 1-3 3H19a3 3 0 0 1-3-3V15a3 3 0 0 1 3-3z" fill="#fff"/><path d="M39 12v8h8z" fill="#bcd3fb"/></svg>UniNotes</a>
-    <span>Open-source notes, PDFs and private AI, synced directly between your devices.</span>
-    <div class="links">
-      <a href="https://github.com/nfa04/notes">Source code</a>
-      <a href="#features">Features</a>
-      <a href="#sync">How it syncs</a>
-      <a href="#download">Download</a>
-    </div>
-  </div>
-</footer>
-
-<script src="script.js"></script>
-</body>
-</html>
+<footer><div class="wrap">
+<a class="brand" href="index.html?stay">Notation</a>
+<span>Open-source notes and PDFs. Early beta, version 0.1.0.</span>
+<div class="links"><a href="https://github.com/nfa04/notation">Source code</a><a href="install.html">Install</a><a href="privacy.html">Privacy</a><a href="https://github.com/nfa04/notation/issues">Report a problem</a></div>
+</div></footer>
+<script src="script.js" defer></script>
+</body></html>

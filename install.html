@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installing Notation</title>
+<meta name="description" content="How to install Notation on Linux, Windows, macOS, Android and iPhone or iPad, or use it in a browser.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0d0d" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/Inter-Light.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav"><div class="wrap">
+<a class="brand" href="index.html?stay" aria-label="Notation home"><svg viewBox="248 188 548 672" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M300 760V280L690 590" stroke-width="84"/><path d="M640 240a50 50 0 0 1 100 0V600L690 810L640 600z" stroke-width="40"/></svg>Notation</a>
+<nav aria-label="Main"><ul><li><a href="index.html#handwriting">Write</a></li><li><a href="index.html#study">Study</a></li><li><a href="index.html#sync">Sync</a></li><li><a href="index.html#privacy">Privacy</a></li><li><a href="install.html">Install</a></li><li><a href="https://github.com/nfa04/notation">Source</a></li></ul></nav>
+</div></header>
+<main id="main"><div class="wrap page">
+<h1>Installing Notation</h1>
+<p class="meta">Version 0.1.0, early beta</p>
+<p>Notation is free software. Pick your system below; every download is on the
+<a href="https://github.com/nfa04/notation/releases/latest">releases page</a>. It is not in Flathub, Google Play, the App Store or F-Droid yet. Keep a backup of notes that matter: in the app, open <em>Settings → Data → Back up now</em>, which writes the whole library to one file.</p>
+<p><a href="#linux">Linux</a> &middot; <a href="#windows">Windows</a> &middot; <a href="#macos">macOS</a> &middot; <a href="#android">Android</a> &middot; <a href="#ios">iPhone and iPad</a> &middot; <a href="#web">Web</a></p>
+<h2 id="ios">iPhone and iPad (AltStore)</h2>
+<p>Notation is not in the App Store. It is installed through AltStore.</p>
+<p>Apple only lets apps outside the App Store run if they are signed with your own Apple ID. <a href="https://altstore.io">AltStore</a>
+does that signing for you and renews it automatically. You need a Mac or Windows PC for the first setup, a free Apple ID
+(a separate one for this is a good idea), and a USB cable.</p>
+<ol>
+<li><strong>Install AltServer</strong> on the computer from <a href="https://altstore.io">altstore.io</a> and keep it running (menu bar on a Mac, tray on Windows). iTunes and iCloud must be the versions from apple.com or the Microsoft Store (Windows).</li>
+<li><strong>Turn on Developer Mode</strong> on the iPhone or iPad: <em>Settings → Privacy &amp; Security → Developer Mode</em>, then restart. (The switch appears after the first AltStore install.)</li>
+<li><strong>Install AltStore on the device</strong>: connect it by cable, trust the computer, choose <em>AltServer → Install AltStore → your device</em> and sign in with your Apple ID. On the device open <em>Settings → General → VPN &amp; Device Management</em>, tap the Apple ID and <em>Trust</em> it.</li>
+<li><strong>Add the Notation source</strong>: open AltStore, go to <em>Sources</em>, tap <strong>+</strong> and paste</li>
+</ol>
+<p><code>https://github.com/nfa04/notation/releases/latest/download/altstore.json</code></p>
+<p>(or open this address on the device: <code>altstore://source?url=https://github.com/nfa04/notation/releases/latest/download/altstore.json</code>).</p>
+<ol start="5"><li><strong>Install</strong>: <em>Browse → Notation → Free</em>. Updates appear in AltStore when a new version is released.</li></ol>
+<p>What to know about the free Apple ID:</p>
+<ul>
+<li>The signature lasts <strong>7 days</strong>. AltStore renews it by itself while the device and the computer running AltServer are on the same Wi-Fi network, so keep AltServer running now and then.</li>
+<li>A free account can have only <strong>3 apps</strong> active at a time (see altstore.io for how AltStore itself is counted) and <strong>10 app IDs per week</strong>.</li>
+<li>Prefer a different tool? Download <code>Notation-ios-unsigned.ipa</code> from the releases page and sign it with <a href="https://sideloadly.io">Sideloadly</a> or Xcode.</li>
+<li>In the European Union, AltStore PAL is an alternative that avoids the 7-day renewal; see altstore.io.</li>
+</ul>
+<h2 id="macos">macOS</h2>
+<ol>
+<li>Download <code>Notation-macos.dmg</code>, open it and drag <strong>Notation</strong> onto the <em>Applications</em> shortcut in the window. (<code>Notation-macos.zip</code> holds the same app, if you prefer an archive.)</li>
+<li>The app is not notarized by Apple (that needs a paid developer account), so macOS refuses the first start. Allow it once:</li>
+<li><strong>macOS 15 (Sequoia) and newer:</strong> double-click Notation, close the message, open <em>System Settings → Privacy &amp; Security</em>, scroll down to the line about Notation and click <strong>Open Anyway</strong>, then enter your password.</li>
+<li><strong>macOS 14 and older:</strong> right-click Notation → <strong>Open</strong> → <strong>Open</strong>.</li>
+<li><strong>Any version, in a terminal:</strong> <code>xattr -cr /Applications/Notation.app</code>, then open it normally.</li>
+<li>After that it starts like any other app. A new version is a new download, so the step is needed again after an update.</li>
+</ol>
+<h2 id="windows">Windows</h2>
+<ol>
+<li>Download <code>Notation-windows-x64-setup.exe</code> and run it. Windows SmartScreen may say the app is unrecognised, because it is not signed with a paid certificate: choose <strong>More info → Run anyway</strong>.</li>
+<li>Click through the installer. It installs for your user only (no administrator password) unless you choose otherwise, adds Notation to the Start menu, and installs the Visual C++ runtime if your PC lacks it. Update by running the newer setup; remove it under <em>Settings → Apps</em>.</li>
+<li>Prefer no installer? <code>Notation-windows-x64.zip</code> is the portable version: unzip the whole folder (keep its files together) and run <code>notation.exe</code>. It needs the <a href="https://aka.ms/vs/17/release/vc_redist.x64.exe">Visual C++ Redistributable</a> if Windows reports a missing <code>VCRUNTIME140.dll</code>.</li>
+</ol>
+<h2 id="linux">Linux</h2>
+<p>Flatpak: download <code>Notation-linux-x86_64.flatpak</code> and run <code>flatpak install --user Notation-linux-x86_64.flatpak</code>, then start
+Notation from the application menu or with <code>flatpak run io.github.nfa04.notation</code>. The file is for x86_64 PCs. Notation is not on Flathub yet, so an update is a new download (unless you switch on the update check in Settings, About).</p>
+
+<h2 id="android">Android</h2>
+<p>Download the APK for your phone and open it. Allow &ldquo;install unknown apps&rdquo; for your browser or file manager when asked. Notation is not on Google Play or F-Droid yet.</p>
+<div class="table-wrap"><table><thead><tr><th>File</th><th>For</th></tr></thead><tbody>
+<tr><td><a href="https://github.com/nfa04/notation/releases/latest/download/Notation-android-arm64.apk">Notation-android-arm64.apk</a></td><td>Most phones and tablets from the last years (64-bit ARM). Take this one if unsure.</td></tr>
+<tr><td><a href="https://github.com/nfa04/notation/releases/latest/download/Notation-android-arm32.apk">Notation-android-arm32.apk</a></td><td>Older 32-bit ARM devices</td></tr>
+<tr><td><a href="https://github.com/nfa04/notation/releases/latest/download/Notation-android-x64.apk">Notation-android-x64.apk</a></td><td>Emulators and Intel or AMD Android devices</td></tr>
+<tr><td><a href="https://github.com/nfa04/notation/releases/latest/download/Notation-android-universal.apk">Notation-android-universal.apk</a></td><td>Works everywhere, but is about 260 MB</td></tr>
+</tbody></table></div>
+<h2 id="web">In a browser</h2>
+<p>No install: <a href="live/">open Notation in your browser</a>. To bring your notes, show the code of the web page to a device that has them and approve the six digits. A few things are not there: extensions, the agent connection and the largest models. Sign out and the browser forgets everything; if you only close the tab, it is erased the next time you open the page.</p>
+<h2 id="check">Check the download</h2>
+<p>Each release has a <code>SHA256SUMS.txt</code>: <code>sha256sum -c SHA256SUMS.txt</code> (Linux), <code>shasum -a 256 -c SHA256SUMS.txt</code> (macOS).</p>
+</div></main>
+<footer><div class="wrap">
+<a class="brand" href="index.html?stay">Notation</a>
+<span>Open-source notes and PDFs. Early beta, version 0.1.0.</span>
+<div class="links"><a href="https://github.com/nfa04/notation">Source code</a><a href="install.html">Install</a><a href="privacy.html">Privacy</a><a href="https://github.com/nfa04/notation/issues">Report a problem</a></div>
+</div></footer>
+<script src="script.js" defer></script>
+</body></html>
